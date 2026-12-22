@@ -17,12 +17,13 @@
     document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
     $("view-"+view)?.classList.remove("hidden");
     document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
-    const titles={dashboard:"Dashboard",students:"Students",courses:"Courses",batches:"Batches"};
+    const titles={dashboard:"Dashboard",students:"Students",courses:"Courses",batches:"Batches",enrollments:"Enrollments",attendance:"Attendance",assessments:"Exams & Results",materials:"Learning Materials",invoices:"Invoices",payments:"Payments & Receipts",expenses:"Expenses",accounts:"Accounts",certificates:"Certificates",staff:"Staff",inventory:"Inventory",inquiries:"Inquiries",reports:"Reports",settings:"Settings"};
     $("page-title").textContent=titles[view]||"Dashboard";
     document.body.classList.remove("menu-open");
     if(view==="students") loadStudents();
     if(view==="courses") loadCourses();
     if(view==="batches") loadBatches();
+    if(!["dashboard","students","courses","batches"].includes(view) && window.AuraModules) window.AuraModules.load(view);
   }
   async function verifyAdmin(user) {
     const {data,error}=await db.from("admin_users").select("display_name").eq("user_id",user.id).maybeSingle();
@@ -33,6 +34,7 @@
   }
   async function enterApp(user) {
     await verifyAdmin(user);
+    window.AURA_DB = db;
     $("login-screen").classList.add("hidden");
     $("app-shell").classList.remove("hidden");
     $("today-date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
