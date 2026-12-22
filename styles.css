@@ -146,3 +146,9 @@ body{background:var(--paper);color:var(--ink)}
 .intro-stars i{box-shadow:0 0 12px 2px #e1c68e}
 .intro-skip{border-color:#e7d8b044;color:#f1eadb}
 @media(prefers-reduced-motion:reduce){.aura-intro *, .aura-intro::before,.aura-intro::after{animation:none!important}}
+
+
+/* Personalised Aura welcome after successful admin sign-in */
+.aura-intro.intro-pending{display:none}
+.intro-user-welcome{margin:18px 0 0;color:#f5d9e8;font-size:clamp(17px,2.5vw,23px);letter-spacing:.2px;animation:intro-text .8s .9s both}
+.intro-user-welcome strong{display:inline-block;padding:5px 15px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#e66b9d,#bd4b82);box-shadow:0 5px 24px #e66b9d66,0 0 0 4px #f6a9ca22;font-weight:800}
