@@ -12,6 +12,20 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="aura-intro" class="aura-intro" role="status" aria-label="Welcome to Aura Academy">
+    <div class="intro-glow intro-glow-one"></div><div class="intro-glow intro-glow-two"></div>
+    <div class="intro-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro-content">
+      <div class="intro-emblem"><span>A</span><i></i></div>
+      <p class="intro-overline">LEARN · CREATE · INSPIRE</p>
+      <h1>Welcome to <span>Aura</span></h1>
+      <h2>Aura Family</h2>
+      <p class="intro-tagline">A place to learn, grow and create your future.</p>
+      <div class="intro-loader"><span></span></div>
+      <small class="intro-footer">AURA ACADEMY LK <b>•</b> SRI LANKA</small>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">Skip intro ↗</button>
+  </div>
   <div id="toast" class="toast" role="status"></div>
   <main id="login-screen" class="login-wrap">
     <section class="login-card">
@@ -102,5 +116,20 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
   <script src="modules.js"></script>
+  <script>
+    (() => {
+      const intro = document.getElementById("aura-intro");
+      if (!intro) return;
+      let closed = false;
+      const closeIntro = () => {
+        if (closed) return;
+        closed = true;
+        intro.classList.add("intro-hide");
+        window.setTimeout(() => intro.remove(), 850);
+      };
+      document.getElementById("intro-skip")?.addEventListener("click", closeIntro);
+      window.setTimeout(closeIntro, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 500 : 3600);
+    })();
+  </script>
 </body>
 </html>
