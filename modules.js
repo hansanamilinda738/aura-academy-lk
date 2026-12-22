@@ -30,7 +30,7 @@
     if(["students","courses","batches","enrollments","class_sessions","expense_categories","assessments"].includes(type))
       return '<label>'+esc(label)+'<select id="'+id+'" data-source="'+type+'" data-value="'+arg1+'" data-label="'+arg2+'"><option value="">Loading…</option></select></label>';
     const inputType=type==="date"?"date":type==="number"?"number":"text";
-    return '<label class="'+(type==="textarea"?"wide":"")+'">'+esc(label)+(type==="textarea"?'<textarea id="'+id+'" rows="2"></textarea>':'<input id="'+id+'" type="'+inputType+'" '+(type==="number"?'min="0" step="0.01"':'')+' '+(name==="issue_date"||name==="expense_date"?"value=\""+today()+"\"":"")+'></label>';
+    return '<label class="'+(type==="textarea"?"wide":"")+'">'+esc(label)+(type==="textarea"?'<textarea id="'+id+'" rows="2"></textarea>':'<input id="'+id+'" type="'+inputType+'" '+(type==="number"?'min="0" step="0.01"':'')+' '+(name==="issue_date"||name==="expense_date"?'value="'+today()+'"':'')+' />')+'</label>';
   }
   async function fillForeignKeys(root){
     for(const el of root.querySelectorAll("select[data-source]")){
