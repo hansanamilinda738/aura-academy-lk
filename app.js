@@ -17,7 +17,7 @@
     document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
     $("view-"+view)?.classList.remove("hidden");
     document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
-    const titles={dashboard:"Dashboard",students:"Students",courses:"Courses",batches:"Batches",enrollments:"Enrollments",attendance:"Attendance",assessments:"Exams & Results",materials:"Learning Materials",invoices:"Invoices",payments:"Payments & Receipts",expenses:"Expenses",accounts:"Accounts",certificates:"Certificates",staff:"Staff",inventory:"Inventory",inquiries:"Inquiries",reports:"Reports",settings:"Settings"};
+    const titles={dashboard:"Dashboard",students:"Students",courses:"Courses",batches:"Batches",enrollments:"Enrollments",attendance:"Attendance",assessments:"Exams & Results",sessions:"Class Sessions",results:"Assessment Results",materials:"Learning Materials",invoices:"Invoices",payments:"Payments & Receipts",expenses:"Expenses",accounts:"Accounts",certificates:"Certificates",staff:"Staff",inventory:"Inventory",inquiries:"Inquiries",reports:"Reports",settings:"Settings"};
     $("page-title").textContent=titles[view]||"Dashboard";
     document.body.classList.remove("menu-open");
     if(view==="students") loadStudents();
