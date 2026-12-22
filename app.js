@@ -38,6 +38,7 @@
     $("login-screen").classList.add("hidden");
     $("app-shell").classList.remove("hidden");
     $("today-date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+    if(window.showAuraWelcome) window.showAuraWelcome($("admin-name").textContent);
     await loadDashboard();
   }
   async function loadDashboard() {
