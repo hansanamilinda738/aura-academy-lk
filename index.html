@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="aura-intro" class="aura-intro" role="status" aria-label="Welcome to Aura Academy">
+  <div id="aura-intro" class="aura-intro intro-pending" role="status" aria-label="Welcome to Aura Academy">
     <div class="intro-glow intro-glow-one"></div><div class="intro-glow intro-glow-two"></div>
     <div class="intro-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="intro-content">
@@ -20,6 +20,7 @@
       <p class="intro-overline">LEARN · CREATE · INSPIRE</p>
       <h1>Welcome to</h1>
       <h2>Aura Academy</h2>
+      <p class="intro-user-welcome">Welcome, <strong id="intro-admin-name">Admin</strong>!</p>
       <p class="intro-tagline">Join the Aura Family — where learning inspires creativity and growth.</p>
       <div class="intro-loader"><span></span></div>
       <small class="intro-footer">AURA ACADEMY LK <b>•</b> SRI LANKA</small>
@@ -120,15 +121,20 @@
     (() => {
       const intro = document.getElementById("aura-intro");
       if (!intro) return;
-      let closed = false;
+      let closeTimer;
       const closeIntro = () => {
-        if (closed) return;
-        closed = true;
+        window.clearTimeout(closeTimer);
         intro.classList.add("intro-hide");
-        window.setTimeout(() => intro.remove(), 850);
+      };
+      window.showAuraWelcome = (name) => {
+        const nameNode = document.getElementById("intro-admin-name");
+        if (nameNode) nameNode.textContent = name || "Administrator";
+        intro.classList.remove("intro-pending", "intro-hide");
+        void intro.offsetWidth;
+        closeTimer = window.setTimeout(closeIntro,
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 4200);
       };
       document.getElementById("intro-skip")?.addEventListener("click", closeIntro);
-      window.setTimeout(closeIntro, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 500 : 3600);
     })();
   </script>
 </body>
