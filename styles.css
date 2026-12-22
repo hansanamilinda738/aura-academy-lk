@@ -103,3 +103,46 @@
 .intro-glow-one{background:#19a99d}
 .intro-glow-two{background:#d6a94f}
 .intro-stars i{box-shadow:0 0 12px 2px #e7c477}
+
+/* Modern-classic Aura Academy refinement */
+:root{
+ --navy:#172b35;--navy2:#243e45;--ink:#26343a;--muted:#78827e;
+ --line:#e8e2d5;--paper:#f7f5ef;--purple:#527b72;--purple2:#73968a;
+ --green:#668b72;--amber:#b58b4b;--blue:#68899a;--radius:16px
+}
+body{background:var(--paper);color:var(--ink)}
+.login-wrap{background:radial-gradient(circle at 20% 15%,#526d65 0,#243e45 42%,#142630 100%)}
+.login-card,.panel,.stat-card,.course-card{border-color:#e9e3d7;box-shadow:0 8px 26px #23352d0a}
+.brand-mark{background:linear-gradient(145deg,#c9a96b,#9c7945);color:#172b35;box-shadow:0 8px 22px #b58b4b35}
+.primary{background:linear-gradient(115deg,#355e57,#668b72);box-shadow:0 5px 14px #355e5728}
+.primary:hover{background:#2f514b}
+.nav-link.active{background:#2c4548;box-shadow:inset 3px 0 #c9a96b}
+.nav-link:hover{background:#263e42}
+.welcome-panel{background:linear-gradient(145deg,#172b35,#355e57)}
+.welcome-panel .eyebrow{color:#d8bd87}
+.welcome-orb{color:#d8bd8728}
+.eyebrow{color:#668477}
+.course-symbol{background:#edf1e9;color:#527b72}
+.stat-icon.violet{background:#edf1e9;color:#527b72}
+.stat-icon.blue{background:#edf1f2;color:#68899a}
+.stat-icon.green{background:#edf3ec;color:#668b72}
+.stat-icon.amber{background:#f6f0e5;color:#b58b4b}
+.form-panel{border-color:#d9e3d9}
+.module-form{border-color:#d9e3d9}
+.module-hint{background:#eff3ed;border-color:#dfe8dc;color:#49685c}
+.aura-intro{background:radial-gradient(ellipse at 50% 42%,#425f58 0%,#243e45 44%,#142630 100%)}
+.aura-intro::before,.aura-intro::after{border-color:#d8bd8722}
+.intro-emblem{background:linear-gradient(145deg,#e1c68e,#b58b4b);box-shadow:0 0 0 9px #d8bd8718,0 0 65px #c9a96b44}
+.intro-emblem span{color:#172b35;text-shadow:none}
+.intro-emblem i{border-color:#e8d5ad88}
+.intro-overline{color:#e4d0a5}
+.intro-content h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-1px}
+.intro-content h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-1.5px;background:linear-gradient(100deg,#fff 10%,#e4ca91 48%,#fff 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro-tagline{color:#e0e5dc}
+.intro-loader span{background:linear-gradient(90deg,#c9a96b,#fff);box-shadow:0 0 12px #c9a96b}
+.intro-footer b{color:#d8bd87}
+.intro-glow-one{background:#668b72}
+.intro-glow-two{background:#c9a96b}
+.intro-stars i{box-shadow:0 0 12px 2px #e1c68e}
+.intro-skip{border-color:#e7d8b044;color:#f1eadb}
+@media(prefers-reduced-motion:reduce){.aura-intro *, .aura-intro::before,.aura-intro::after{animation:none!important}}
