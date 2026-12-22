@@ -17,3 +17,27 @@
 .print-sheet{background:#fff;color:#111;padding:34px;max-width:850px;margin:20px auto;border:1px solid #ddd}
 @media(max-width:900px){.module-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.module-card-grid,.module-form-grid{grid-template-columns:1fr}.module-form-grid .wide{grid-column:span 1}.sidebar{overflow-y:auto}}
+
+/* Aura motion system: subtle, quick and accessible */
+@keyframes aura-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aura-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes aura-orb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.035)}}
+@keyframes aura-pulse{0%,100%{box-shadow:0 0 0 4px #27bb881c}50%{box-shadow:0 0 0 7px #27bb880c}}
+.login-card{animation:aura-fade-up .65s cubic-bezier(.2,.75,.25,1) both}
+.brand-mark{transition:transform .3s ease,box-shadow .3s ease}
+.brand-mark:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:0 13px 28px #7257e85c}
+.content .page-heading{animation:aura-fade-up .42s ease both}
+.content .stat-card,.content .panel,.content .course-card,.content .module-card{animation:aura-fade-up .48s ease both;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.content .stat-card:nth-child(2),.content .course-card:nth-child(2),.content .module-card:nth-child(2){animation-delay:.05s}
+.content .stat-card:nth-child(3),.content .course-card:nth-child(3),.content .module-card:nth-child(3){animation-delay:.1s}
+.content .stat-card:nth-child(4),.content .course-card:nth-child(4),.content .module-card:nth-child(4){animation-delay:.15s}
+.content .stat-card:hover,.content .course-card:hover,.content .module-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #15203b0d;border-color:#ded8ff}
+.btn,.nav-link,.text-btn,.icon-btn{transition:background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.nav-link:hover{transform:translateX(3px)}
+.live-dot{animation:aura-pulse 2.2s ease-in-out infinite}
+.welcome-orb{animation:aura-orb-float 5s ease-in-out infinite}
+.form-panel,.module-form{animation:aura-fade-up .3s ease both}
+.toast.show{animation:aura-fade-in .2s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
