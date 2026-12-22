@@ -78,3 +78,28 @@
 .aura-intro.intro-hide{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 @media(max-width:600px){.intro-emblem{width:76px;height:76px;border-radius:23px}.intro-emblem span{font-size:48px}.intro-overline{letter-spacing:3px}.intro-skip{right:16px;bottom:15px}}
 @media(prefers-reduced-motion:reduce){.aura-intro *, .aura-intro::before,.aura-intro::after{animation:none!important}.intro-content{opacity:1}}
+
+/* Aura Academy education brand palette: navy, teal and warm gold */
+:root{--navy:#10283f;--navy2:#183b55;--purple:#168f91;--purple2:#42b8a9;--paper:#f5f8f6}
+.brand-mark{background:linear-gradient(145deg,#36b6a5,#087b83);box-shadow:0 9px 22px #168f914d}
+.primary{background:linear-gradient(110deg,#087f87,#20a795);box-shadow:0 5px 14px #168f9133}
+.primary:hover{background:#086f78}
+.nav-link.active{box-shadow:inset 3px 0 #e7b85c}
+.welcome-panel{background:linear-gradient(145deg,#10283f,#155b66)}
+.welcome-panel .eyebrow{color:#f0c879}
+.course-symbol{background:#e7f5f1;color:#087f87}
+.form-panel{border-color:#cde9e2}
+.module-form{border-color:#cde9e2}
+.module-hint{background:#edf8f4;border-color:#d6eee5;color:#286c61}
+.aura-intro{background:radial-gradient(ellipse at 50% 42%,#17636b 0%,#12364c 43%,#0a1b2b 100%)}
+.aura-intro::before,.aura-intro::after{border-color:#e7c47722}
+.intro-emblem{background:linear-gradient(145deg,#e7c477,#b88638);box-shadow:0 0 0 9px #e7c47718,0 0 70px #d9ad5c55}
+.intro-emblem span{color:#10283f;text-shadow:none}
+.intro-emblem i{border-color:#f5d99a80}
+.intro-overline{color:#f0d18d}
+.intro-content h2{background:linear-gradient(100deg,#fff 10%,#f1d18b 48%,#fff 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro-loader span{background:linear-gradient(90deg,#e7bd69,#fff);box-shadow:0 0 12px #e7bd69}
+.intro-footer b{color:#e7bd69}
+.intro-glow-one{background:#19a99d}
+.intro-glow-two{background:#d6a94f}
+.intro-stars i{box-shadow:0 0 12px 2px #e7c477}
