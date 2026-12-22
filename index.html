@@ -38,6 +38,23 @@
         <button class="nav-link" data-view="students"><span>♙</span> Students</button>
         <button class="nav-link" data-view="courses"><span>▤</span> Courses</button>
         <button class="nav-link" data-view="batches"><span>▦</span> Batches</button>
+        <div class="nav-label nav-extra">ACADEMIC</div>
+        <button class="nav-link" data-view="enrollments"><span>♧</span> Enrollments</button>
+        <button class="nav-link" data-view="attendance"><span>✓</span> Attendance</button>
+        <button class="nav-link" data-view="assessments"><span>✎</span> Exams & Results</button>
+        <button class="nav-link" data-view="materials"><span>▧</span> Learning Materials</button>
+        <div class="nav-label nav-extra">FINANCE</div>
+        <button class="nav-link" data-view="invoices"><span>▤</span> Invoices</button>
+        <button class="nav-link" data-view="payments"><span>↙</span> Payments & Receipts</button>
+        <button class="nav-link" data-view="expenses"><span>↗</span> Expenses</button>
+        <button class="nav-link" data-view="accounts"><span>◉</span> Accounts</button>
+        <div class="nav-label nav-extra">ADMINISTRATION</div>
+        <button class="nav-link" data-view="certificates"><span>✧</span> Certificates</button>
+        <button class="nav-link" data-view="staff"><span>♙</span> Staff</button>
+        <button class="nav-link" data-view="inventory"><span>▦</span> Inventory</button>
+        <button class="nav-link" data-view="inquiries"><span>✉</span> Inquiries</button>
+        <button class="nav-link" data-view="reports"><span>▥</span> Reports</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
       </nav>
       <div class="sidebar-bottom"><div class="admin-mini"><div class="avatar">AD</div><div><strong id="admin-name">Administrator</strong><small>Admin account</small></div></div><button id="logout-btn" class="logout-btn">↪ Sign out</button></div>
     </aside>
@@ -73,6 +90,7 @@
           <div class="panel"><div id="batches-list" class="table-wrap"><div class="empty-state">Loading batches…</div></div></div>
           <div id="batch-form-panel" class="panel form-panel hidden"><div class="panel-heading"><div><h2>Add batch</h2><p>Connect this batch to a course.</p></div><button class="icon-btn" id="batch-form-close">✕</button></div><form id="batch-form" class="form-grid"><label>Course *<select id="batch-course" required></select></label><label>Batch code<input id="batch-code" placeholder="MP-2027-01"></label><label>Batch name *<input id="batch-name" required placeholder="Media Production – Batch 01"></label><label>Class mode<select id="batch-mode"><option value="hybrid">Hybrid</option><option value="physical">Physical</option><option value="online">Online</option></select></label><label>Start date<input id="batch-start" type="date"></label><label>End date<input id="batch-end" type="date"></label><label>Venue<input id="batch-venue" placeholder="Kandy"></label><label>Capacity<input id="batch-capacity" type="number" min="1"></label><label>Status<select id="batch-status"><option value="planned">Planned</option><option value="open">Open for registration</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><div class="form-actions span-2"><button type="button" class="btn secondary" id="batch-cancel">Cancel</button><button type="submit" class="btn primary">Save batch</button></div></form></div>
         </section>
+        <section id="view-module" class="view hidden"></section>
       </div>
       <footer class="footer">© <span id="year"></span> Aura Academy LK <span>·</span> Administration Portal</footer>
     </section>
@@ -81,5 +99,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="modules.js"></script>
 </body>
 </html>
