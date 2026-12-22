@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="Aura Academy LK administration portal">
+  <title>Aura Academy LK | Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="login-screen" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">AURA ACADEMY LK</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your academy.</p>
+      <form id="login-form" class="stack">
+        <label>Email address<input id="login-email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+        <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+        <p id="login-error" class="form-error" aria-live="polite"></p>
+      </form>
+      <p class="login-foot">Secure administrator access</p>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark small">A</div><div><strong>Aura Academy</strong><small>ADMIN PORTAL</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="students"><span>♙</span> Students</button>
+        <button class="nav-link" data-view="courses"><span>▤</span> Courses</button>
+        <button class="nav-link" data-view="batches"><span>▦</span> Batches</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="admin-mini"><div class="avatar">AD</div><div><strong id="admin-name">Administrator</strong><small>Admin account</small></div></div><button id="logout-btn" class="logout-btn">↪ Sign out</button></div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar"><button id="menu-btn" class="icon-btn" aria-label="Open menu">☰</button><div><span class="top-kicker">AURA ACADEMY LK</span><strong id="page-title">Dashboard</strong></div><div class="top-right"><span class="live-dot"></span><span>System online</span><div class="avatar">AD</div></div></header>
+      <div class="content">
+        <section id="view-dashboard" class="view">
+          <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Good day, Admin</h1><p class="muted">Here is what is happening at your academy.</p></div><span class="date-chip" id="today-date"></span></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon violet">♙</span></div><strong id="stat-students">—</strong><small>Registered students</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active courses</span><span class="stat-icon blue">▤</span></div><strong id="stat-courses">—</strong><small>Available courses</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active batches</span><span class="stat-icon green">▦</span></div><strong id="stat-batches">—</strong><small>Open and ongoing</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Pending applications</span><span class="stat-icon amber">✉</span></div><strong id="stat-applications">—</strong><small>Awaiting review</small></article>
+          </div>
+          <div class="panel-grid"><article class="panel"><div class="panel-heading"><div><h2>Recent students</h2><p>Latest student registrations</p></div><button class="text-btn" data-go="students">View all →</button></div><div id="recent-students" class="table-wrap"><div class="empty-state">Loading student records…</div></div></article><article class="panel welcome-panel"><div class="welcome-orb">A</div><p class="eyebrow">YOUR ACADEMY, ONE PLACE</p><h2>Build skills.<br>Shape futures.</h2><p>Manage students, courses and learning batches from one simple workspace.</p><div class="welcome-line"></div><small>MEDIA PRODUCTION · SRI LANKA</small></article></div>
+        </section>
+
+        <section id="view-students" class="view hidden">
+          <div class="page-heading"><div><p class="eyebrow">ACADEMY RECORDS</p><h1>Students</h1><p class="muted">Manage student profiles and registration details.</p></div><button class="btn primary" id="add-student-open">＋ Add student</button></div>
+          <div class="panel"><div class="toolbar"><input id="student-search" class="search-input" placeholder="Search by name, student number or phone…"><span id="student-count" class="muted small-text"></span></div><div id="students-table" class="table-wrap"><div class="empty-state">Loading…</div></div></div>
+          <div id="student-form-panel" class="panel form-panel hidden"><div class="panel-heading"><div><h2 id="student-form-title">Add student</h2><p>Fields marked * are required.</p></div><button class="icon-btn" id="student-form-close" aria-label="Close">✕</button></div><form id="student-form" class="form-grid"><input type="hidden" id="student-id"><label>Student number *<input id="student-no" required placeholder="AURA-0001"></label><label>Full name *<input id="student-name" required></label><label>Phone number *<input id="student-phone" required></label><label>Email<input id="student-email" type="email"></label><label>NIC<input id="student-nic"></label><label>Date of birth<input id="student-dob" type="date"></label><label class="span-2">Address<textarea id="student-address" rows="2"></textarea></label><label>Status<select id="student-status"><option value="active">Active</option><option value="inactive">Inactive</option><option value="suspended">Suspended</option><option value="completed">Completed</option><option value="dropped">Dropped</option></select></label><label class="span-2">Notes<textarea id="student-notes" rows="2"></textarea></label><div class="form-actions span-2"><button type="button" class="btn secondary" id="student-cancel">Cancel</button><button type="submit" class="btn primary">Save student</button></div></form></div>
+        </section>
+
+        <section id="view-courses" class="view hidden">
+          <div class="page-heading"><div><p class="eyebrow">LEARNING PROGRAMMES</p><h1>Courses</h1><p class="muted">Create and maintain academy courses.</p></div><button class="btn primary" id="add-course-open">＋ Add course</button></div>
+          <div id="courses-list" class="course-grid"><div class="empty-state">Loading courses…</div></div>
+          <div id="course-form-panel" class="panel form-panel hidden"><div class="panel-heading"><div><h2>Add course</h2><p>Set the course details and fees.</p></div><button class="icon-btn" id="course-form-close">✕</button></div><form id="course-form" class="form-grid"><label>Course code<input id="course-code" placeholder="MEDIA-PROD"></label><label>Course name *<input id="course-name" required value="Media Production"></label><label>Registration fee (LKR)<input id="course-reg-fee" type="number" min="0" step="0.01" value="0"></label><label>Course fee (LKR)<input id="course-fee" type="number" min="0" step="0.01" value="0"></label><label class="span-2">Description<textarea id="course-description" rows="3"></textarea></label><label class="check-label"><input id="course-published" type="checkbox"> Publish on website</label><label class="check-label"><input id="course-active" type="checkbox" checked> Active course</label><div class="form-actions span-2"><button type="button" class="btn secondary" id="course-cancel">Cancel</button><button type="submit" class="btn primary">Save course</button></div></form></div>
+        </section>
+
+        <section id="view-batches" class="view hidden">
+          <div class="page-heading"><div><p class="eyebrow">CLASS ORGANISATION</p><h1>Batches</h1><p class="muted">Organise physical, online and hybrid classes.</p></div><button class="btn primary" id="add-batch-open">＋ Add batch</button></div>
+          <div class="panel"><div id="batches-list" class="table-wrap"><div class="empty-state">Loading batches…</div></div></div>
+          <div id="batch-form-panel" class="panel form-panel hidden"><div class="panel-heading"><div><h2>Add batch</h2><p>Connect this batch to a course.</p></div><button class="icon-btn" id="batch-form-close">✕</button></div><form id="batch-form" class="form-grid"><label>Course *<select id="batch-course" required></select></label><label>Batch code<input id="batch-code" placeholder="MP-2027-01"></label><label>Batch name *<input id="batch-name" required placeholder="Media Production – Batch 01"></label><label>Class mode<select id="batch-mode"><option value="hybrid">Hybrid</option><option value="physical">Physical</option><option value="online">Online</option></select></label><label>Start date<input id="batch-start" type="date"></label><label>End date<input id="batch-end" type="date"></label><label>Venue<input id="batch-venue" placeholder="Kandy"></label><label>Capacity<input id="batch-capacity" type="number" min="1"></label><label>Status<select id="batch-status"><option value="planned">Planned</option><option value="open">Open for registration</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><div class="form-actions span-2"><button type="button" class="btn secondary" id="batch-cancel">Cancel</button><button type="submit" class="btn primary">Save batch</button></div></form></div>
+        </section>
+      </div>
+      <footer class="footer">© <span id="year"></span> Aura Academy LK <span>·</span> Administration Portal</footer>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
