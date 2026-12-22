@@ -76,7 +76,7 @@
   function openStudentForm(s=null) {
     $("student-form").reset(); $("student-id").value=s?.id||"";
     $("student-form-title").textContent=s?"Edit student":"Add student";
-    $("student-no").value=s?.student_no||"";
+    $("student-no").value=s?.student_no||"Generated automatically when saved";
     $("student-name").value=s?.full_name||"";
     $("student-phone").value=s?.phone||"";
     $("student-email").value=s?.email||"";
@@ -92,11 +92,11 @@
   async function saveStudent(e) {
     e.preventDefault();
     const id=$("student-id").value;
-    const row={student_no:$("student-no").value.trim(),full_name:$("student-name").value.trim(),phone:$("student-phone").value.trim(),email:$("student-email").value.trim()||null,nic:$("student-nic").value.trim()||null,date_of_birth:$("student-dob").value||null,address:$("student-address").value.trim()||null,status:$("student-status").value,notes:$("student-notes").value.trim()||null};
-    const q=id?db.from("students").update(row).eq("id",id):db.from("students").insert(row);
-    const {error}=await q;
+    const row={full_name:$("student-name").value.trim(),phone:$("student-phone").value.trim(),email:$("student-email").value.trim()||null,nic:$("student-nic").value.trim()||null,date_of_birth:$("student-dob").value||null,address:$("student-address").value.trim()||null,status:$("student-status").value,notes:$("student-notes").value.trim()||null};
+    let q=id?db.from("students").update(row).eq("id",id):db.from("students").insert(row).select("student_no").single();
+    const {data,error}=await q;
     if(error) throw error;
-    $("student-form-panel").classList.add("hidden"); toast(id?"Student updated":"Student added successfully"); await loadStudents(); await loadDashboard();
+    $("student-form-panel").classList.add("hidden"); toast(id?"Student updated":"Student created. ID: "+data.student_no); await loadStudents(); await loadDashboard();
   }
   async function loadCourses() {
     const {data,error}=await db.from("courses").select("*").order("created_at",{ascending:false});
